@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#1a0a00"/>
+<title>Bar Menu — Hotel Sunrise N Resort</title>
+<meta name="description" content="Browse our full bar menu. See prices and sizes, then tell your waiter."/>
+
+<!-- JSON-LD Structured Data -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FoodEstablishment",
+  "name":"Hotel Sunrise N Resort",
+  "hasMenu":{
+    "@type":"Menu",
+    "name":"Bar Menu",
+    "hasMenuSection":[
+      {"@type":"MenuSection","name":"Rum","hasMenuItem":[
+        {"@type":"MenuItem","name":"Old Monk","offers":[{"@type":"Offer","price":"340","priceCurrency":"INR","description":"Nip"},{"@type":"Offer","price":"120","priceCurrency":"INR","description":"Large"},{"@type":"Offer","price":"70","priceCurrency":"INR","description":"Small"},{"@type":"Offer","price":"180","priceCurrency":"INR","description":"Mini"}]},
+        {"@type":"MenuItem","name":"McDowell's Red Rum"},
+        {"@type":"MenuItem","name":"Bacardi White"},
+        {"@type":"MenuItem","name":"Bacardi Black"},
+        {"@type":"MenuItem","name":"Breezers"}
+      ]},
+      {"@type":"MenuSection","name":"Gin"},
+      {"@type":"MenuSection","name":"Vodka"},
+      {"@type":"MenuSection","name":"Beer"},
+      {"@type":"MenuSection","name":"Scotch / Whisky"},
+      {"@type":"MenuSection","name":"Premium Whisky"},
+      {"@type":"MenuSection","name":"Table / Regular Whisky"},
+      {"@type":"MenuSection","name":"Wine"},
+      {"@type":"MenuSection","name":"Cold Beverages"}
+    ]
+  }
+}
+</script>
+
+<style>
+/* =============================================
+   CSS CUSTOM PROPERTIES
+   ============================================= */
+:root {
+  --bg-deep:       #0e0600;
+  --bg-card:       rgba(255,255,255,0.04);
+  --bg-card-hover: rgba(255,255,255,0.07);
+  --glass-border:  rgba(255,200,100,0.15);
+  --gold:          #e8b84b;
+  --gold-light:    #f5d07a;
+  --gold-dim:      #a07820;
+  --amber:         #c0621a;
+  --cream:         #f0e0c0;
+  --muted:         rgba(240,224,192,0.55);
+  --price-chip:    rgba(232,184,75,0.18);
+  --section-glow:  rgba(232,184,75,0.06);
+  --font-display:  'Georgia', 'Times New Roman', serif;
+  --font-body:     'Palatino Linotype', 'Palatino', Georgia, serif;
+  --font-ui:       -apple-system, 'Segoe UI', sans-serif;
+  --radius-card:   14px;
+  --radius-chip:   20px;
+  --shadow-glow:   0 0 32px rgba(232,184,75,0.08);
+  --transition:    0.22s ease;
+}
+
+/* =============================================
+   RESET & BASE
+   ============================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(160,80,10,0.22) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(100,40,5,0.15) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+button { font-family: inherit; cursor: pointer; }
+
+/* =============================================
+   HERO HEADER
+   ============================================= */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 48px 20px 36px;
+  background: linear-gradient(180deg, rgba(180,90,10,0.18) 0%, transparent 100%);
+  border-bottom: 1px solid var(--glass-border);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -40px; left: 50%; transform: translateX(-50%);
+  width: 320px; height: 200px;
+  background: radial-gradient(ellipse, rgba(232,184,75,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-emblem {
+  font-size: 38px;
+  line-height: 1;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 12px rgba(232,184,75,0.5));
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 6vw, 30px);
+  font-weight: normal;
+  letter-spacing: 0.06em;
+  color: var(--gold-light);
+  text-shadow: 0 0 20px rgba(232,184,75,0.4);
+  margin-bottom: 4px;
+}
+
+.hero-sub {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 22px;
+}
+
+.hero-divider {
+  width: 80px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 20px;
+}
+
+.how-to-order {
+  display: inline-block;
+  background: rgba(232,184,75,0.1);
+  border: 1px solid rgba(232,184,75,0.25);
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--cream);
+  line-height: 1.55;
+  max-width: 340px;
+}
+
+.how-to-order strong { color: var(--gold-light); }
+
+/* =============================================
+   SHAYARI BLOCKS
+   ============================================= */
+.shayari {
+  position: relative;
+  text-align: center;
+  padding: 22px 24px;
+  margin: 4px 0;
+}
+
+.shayari::before,
+.shayari::after {
+  content: '';
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+  margin: 0 auto;
+  width: 70%;
+}
+
+.shayari-inner {
+  padding: 14px 8px;
+}
+
+.shayari-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.shayari-text .line { display: block; }
+
+.shayari-attr {
+  margin-top: 8px;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+}
+
+.shayari-icon {
+  font-size: 16px;
+  display: block;
+  margin-bottom: 8px;
+  opacity: 0.6;
+}
+
+/* =============================================
+   STICKY CONTROLS
+   ============================================= */
+.controls-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(14,6,0,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 10px 14px;
+}
+
+/* Search */
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.search-box {
+  flex: 1;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  padding: 10px 16px 10px 40px;
+  color: var(--cream);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  outline: none;
+  min-height: 44px;
+  transition: border-color var(--transition), background var(--transition);
+}
+.search-box::placeholder { color: var(--muted); }
+.search-box:focus {
+  border-color: var(--gold-dim);
+  background: rgba(255,255,255,0.09);
+}
+
+.search-wrap {
+  position: relative;
+  flex: 1;
+}
+.search-icon {
+  position: absolute;
+  left: 13px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold-dim);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.clear-btn {
+  display: none;
+  position: absolute;
+  right: 12px; top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 16px;
+  padding: 4px;
+  line-height: 1;
+  min-height: 32px; min-width: 32px;
+}
+.clear-btn.visible { display: block; }
+
+/* Category filter pills */
+.filter-row {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.filter-row::-webkit-scrollbar { display: none; }
+
+.filter-pill {
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-chip);
+  padding: 6px 14px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 32px;
+  white-space: nowrap;
+  transition: all var(--transition);
+}
+.filter-pill:hover,
+.filter-pill.active {
+  background: rgba(232,184,75,0.15);
+  border-color: var(--gold-dim);
+  color: var(--gold-light);
+}
+
+/* Price toggle */
+.price-toggle-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  align-items: center;
+}
+
+.price-toggle-label {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--gold-dim);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-right: 2px;
+  flex-shrink: 0;
+}
+
+.size-btn {
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-chip);
+  padding: 5px 13px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 30px;
+  transition: all var(--transition);
+}
+.size-btn:hover,
+.size-btn.active {
+  background: rgba(232,184,75,0.18);
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+/* =============================================
+   MENU SECTIONS
+   ============================================= */
+.menu-body { padding: 0 0 60px; }
+
+.no-results {
+  display: none;
+  text-align: center;
+  padding: 60px 24px;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 14px;
+}
+.no-results.visible { display: block; }
+
+/* Accordion section */
+.section {
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.section-header {
+  width: 100%;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  min-height: 56px;
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--transition);
+}
+.section-header:hover {
+  background: rgba(232,184,75,0.04);
+}
+
+.section-emoji { font-size: 20px; flex-shrink: 0; }
+
+.section-name {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: normal;
+  letter-spacing: 0.05em;
+  color: var(--gold-light);
+}
+
+.section-badge {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  background: rgba(232,184,75,0.12);
+  border: 1px solid rgba(232,184,75,0.2);
+  border-radius: 10px;
+  padding: 2px 9px;
+  color: var(--gold-dim);
+}
+
+.section-arrow {
+  color: var(--gold-dim);
+  font-size: 12px;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+.section.open .section-arrow { transform: rotate(180deg); }
+
+.section-body {
+  display: none;
+  padding: 4px 0 12px;
+  background: var(--section-glow);
+}
+.section.open .section-body { display: block; }
+
+/* Sub-section label (e.g., Mild / Strong for beer) */
+.sub-label {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  padding: 10px 18px 4px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  margin-bottom: 4px;
+}
+
+/* =============================================
+   ITEM CARDS
+   ============================================= */
+.item-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 12px 18px;
+  border-radius: var(--radius-card);
+  margin: 0 8px 4px;
+  background: var(--bg-card);
+  border: 1px solid transparent;
+  transition: background var(--transition), border-color var(--transition);
+}
+.item-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--glass-border);
+}
+
+/* Bottle thumbnail */
+.bottle-thumb {
+  flex-shrink: 0;
+  width: 50px;
+  height: 70px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bottle-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* SVG fallback bottle */
+.bottle-svg { width: 36px; height: 56px; opacity: 0.5; }
+
+.item-info { flex: 1; min-width: 0; }
+
+.item-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: normal;
+  color: var(--cream);
+  letter-spacing: 0.03em;
+  margin-bottom: 7px;
+  line-height: 1.3;
+}
+
+/* Price chips row */
+.prices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.price-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--price-chip);
+  border: 1px solid rgba(232,184,75,0.22);
+  border-radius: var(--radius-chip);
+  padding: 4px 11px;
+  min-width: 54px;
+  transition: opacity var(--transition);
+}
+
+.price-chip.hidden { display: none; }
+
+.chip-size {
+  font-family: var(--font-ui);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  line-height: 1.2;
+}
+
+.chip-price {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1.3;
+}
+
+/* Single price (no size label — e.g. Breezers) */
+.price-single {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+/* =============================================
+   FEATURED / BARTENDER PICK BADGE
+   ============================================= */
+.pick-badge {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, var(--amber), var(--gold));
+  color: var(--bg-deep);
+  border-radius: 4px;
+  padding: 2px 7px;
+  margin-left: 7px;
+  vertical-align: middle;
+  font-weight: 700;
+}
+
+/* =============================================
+   WINE SPECIAL CARD
+   ============================================= */
+.wine-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  margin: 0 8px 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+}
+.wine-card-text { flex: 1; }
+.wine-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--cream);
+}
+.wine-note {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.wine-price-label {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--gold-dim);
+  border: 1px dashed var(--gold-dim);
+  border-radius: 8px;
+  padding: 6px 12px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+.footer {
+  text-align: center;
+  padding: 36px 24px 48px;
+  border-top: 1px solid var(--glass-border);
+  background: linear-gradient(0deg, rgba(180,90,10,0.08) 0%, transparent 100%);
+}
+
+.footer-logo { font-size: 28px; margin-bottom: 10px; }
+
+.footer-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--gold-light);
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+.footer-note {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+/* =============================================
+   SEARCH HIGHLIGHT
+   ============================================= */
+.hl { background: rgba(232,184,75,0.3); border-radius: 2px; padding: 0 1px; }
+
+/* =============================================
+   SCROLL TO TOP
+   ============================================= */
+#totop {
+  position: fixed;
+  bottom: 22px; right: 18px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(232,184,75,0.18);
+  border: 1px solid var(--gold-dim);
+  color: var(--gold-light);
+  font-size: 18px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 200;
+  backdrop-filter: blur(8px);
+  transition: background var(--transition);
+}
+#totop:hover { background: rgba(232,184,75,0.3); }
+#totop.visible { display: flex; }
+
+/* =============================================
+   PRINT STYLES
+   ============================================= */
+@media print {
+  body { background: #fff !important; color: #111 !important; }
+  .controls-wrap, #totop, .shayari { display: none !important; }
+  .section-body { display: block !important; }
+  .section-header { background: #f0f0f0 !important; }
+  .item-card { border: 1px solid #ccc !important; background: #fff !important; break-inside: avoid; }
+  .bottle-thumb { display: none !important; }
+  .chip-price { color: #111 !important; }
+  .section-name { color: #333 !important; }
+  .item-name { color: #111 !important; }
+  .price-chip { border-color: #999 !important; background: #eee !important; }
+  .chip-size { color: #555 !important; }
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero { animation: fadeUp 0.6s ease both; }
+.controls-wrap { animation: fadeUp 0.6s 0.1s ease both; }
+
+/* =============================================
+   RESPONSIVE TWEAKS
+   ============================================= */
+@media (min-width: 540px) {
+  .item-card { padding: 14px 22px; }
+  .item-name { font-size: 16px; }
+  .chip-price { font-size: 15px; }
+}
+
+@media (min-width: 768px) {
+  .menu-body { max-width: 680px; margin: 0 auto; }
+  .controls-wrap { max-width: 680px; margin: 0 auto; left: 50%; transform: translateX(-50%); right: auto; width: 100%; }
+  .hero { max-width: 680px; margin: 0 auto; }
+  body { display: flex; flex-direction: column; align-items: center; }
+  .hero, .controls-wrap, .menu-body, .footer { width: 100%; max-width: 680px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero" role="banner">
+  <div class="hero-emblem" aria-hidden="true">🌅</div>
+  <h1 class="hero-name">Hotel Sunrise N Resort</h1>
+  <p class="hero-sub">Bar &amp; Spirits Menu</p>
+  <div class="hero-divider" aria-hidden="true"></div>
+
+  <!-- Hero shayari -->
+  <div class="shayari" style="padding:0 0 20px;" aria-label="Welcome shayari">
+    <div class="shayari-inner">
+      <span class="shayari-icon" aria-hidden="true">✦</span>
+      <p class="shayari-text">
+        <span class="line">Pee ke gir jaana bhi ek fan ho jaata hai,</span>
+        <span class="line">jo na piye woh bhi yahaan mehman ho jaata hai.</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="how-to-order" role="note" aria-label="How to order">
+    <strong>How to order:</strong><br>
+    Scan &bull; Browse &bull; Then tell your waiter.<br>
+    <em>E.g. "Bhaiya, Old Monk Nip ₹340 lao!"</em>
+  </div>
+</header>
+
+<!-- ===== STICKY CONTROLS ===== -->
+<div class="controls-wrap" role="search" aria-label="Search and filter">
+  <div class="search-row">
+    <div class="search-wrap" style="flex:1;">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input
+        id="searchInput"
+        class="search-box"
+        type="search"
+        inputmode="search"
+        placeholder="Search spirits, beer, wine…"
+        aria-label="Search menu items"
+        autocomplete="off"
+      />
+      <button id="clearSearch" class="clear-btn" aria-label="Clear search">✕</button>
+    </div>
+  </div>
+
+  <!-- Category pills -->
+  <div class="filter-row" role="tablist" aria-label="Filter by category">
+    <button class="filter-pill active" data-cat="all" role="tab" aria-selected="true">All</button>
+    <button class="filter-pill" data-cat="rum" role="tab" aria-selected="false">🥃 Rum</button>
+    <button class="filter-pill" data-cat="gin" role="tab" aria-selected="false">🌿 Gin</button>
+    <button class="filter-pill" data-cat="vodka" role="tab" aria-selected="false">🍸 Vodka</button>
+    <button class="filter-pill" data-cat="beer" role="tab" aria-selected="false">🍺 Beer</button>
+    <button class="filter-pill" data-cat="scotch" role="tab" aria-selected="false">🥃 Scotch</button>
+    <button class="filter-pill" data-cat="premium" role="tab" aria-selected="false">⭐ Premium</button>
+    <button class="filter-pill" data-cat="table" role="tab" aria-selected="false">🥛 Table</button>
+    <button class="filter-pill" data-cat="wine" role="tab" aria-selected="false">🍷 Wine</button>
+    <button class="filter-pill" data-cat="cold" role="tab" aria-selected="false">🥤 Soft</button>
+  </div>
+
+  <!-- Size / price toggle -->
+  <div class="price-toggle-row" aria-label="Filter by size">
+    <span class="price-toggle-label">Sizes:</span>
+    <button class="size-btn active" data-size="all" aria-pressed="true">All</button>
+    <button class="size-btn" data-size="large-nip" aria-pressed="false">Large &amp; Nip</button>
+    <button class="size-btn" data-size="small-mini" aria-pressed="false">Small &amp; Mini</button>
+  </div>
+</div>
+
+<!-- ===== MENU BODY ===== -->
+<main class="menu-body" id="menuBody" aria-label="Menu">
+
+  <p class="no-results" id="noResults" role="status" aria-live="polite">
+    😕 Nothing found — try a different name or category.
+  </p>
+
+  <!-- ============================
+       RUM
+       ============================ -->
+  <section class="section open" data-cat="rum" aria-label="Rum">
+    <button class="section-header" aria-expanded="true" aria-controls="rum-body" onclick="toggleSection(this)">
+      <span class="section-emoji" aria-hidden="true">🥃</span>
+      <span class="section-name">Rum</span>
+      <span class="section-badge">5 items</span>
+      <span class="section-arrow" aria-hidden="true">▼</span>
+    </button>
+    <div class="section-body" id="rum-body" role="region">
+
+      <!-- Old Monk -->
+      <div class="item-card" data-name="old monk" data-sizes="nip large small mini">
+        <div class="bottle-thumb" aria-hidden="true">
+          <!-- Replace with: images/old-monk.jpg -->
+          <img src="images/old-monk.jpg" alt="Old Monk bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#4a2e0a" stroke="#e8b84b" stroke-width="1.2"/><rect x="11" y="22" width="18" height="12" rx="2" fill="#e8b84b" opacity="0.2"/><text x="20" y="32" text-anchor="middle" fill="#e8b84b" font-size="6" opacity="0.6">OM</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Old Monk <span class="pick-badge">★ Pick</span></p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹340</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹120</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹70</span></div>
+            <div class="price-chip" data-size-chip="mini"><span class="chip-size">Mini</span><span class="chip-price">₹180</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- McDowell's Red Rum -->
+      <div class="item-card" data-name="mcdowell's red rum mcdowells" data-sizes="nip large small mini">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/mcdowells-red-rum.jpg" alt="McDowell's Red Rum bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#6b1a1a" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="5" opacity="0.6">MC</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">McDowell's Red Rum</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹260</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹95</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹55</span></div>
+            <div class="price-chip" data-size-chip="mini"><span class="chip-size">Mini</span><span class="chip-price">₹170</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bacardi White -->
+      <div class="item-card" data-name="bacardi white" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/bacardi-white.jpg" alt="Bacardi White bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#e8e0d0" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#4a2e0a" font-size="5" opacity="0.8">BAC</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Bacardi White</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹620</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹210</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹125</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bacardi Black -->
+      <div class="item-card" data-name="bacardi black" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/bacardi-black.jpg" alt="Bacardi Black bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#1a1a1a" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="5" opacity="0.8">BAC</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Bacardi Black</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹400</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹140</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹80</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Breezers -->
+      <div class="item-card" data-name="breezer breezers" data-sizes="single">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/breezer.jpg" alt="Breezer bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#e05050" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#fff" font-size="5" opacity="0.9">BRZ</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Breezers</p>
+          <div class="prices"><span class="price-single">₹260</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Shayari 2 — after RUM -->
+  <div class="shayari" aria-label="Shayari">
+    <div class="shayari-inner">
+      <span class="shayari-icon" aria-hidden="true">🪔</span>
+      <p class="shayari-text">
+        <span class="line">हज़ारों ख्वाहिशें ऐसी के हर ख्वाहिश पे दम निकले,</span>
+        <span class="line">बहुत निकले मेरे अरमाँ, लेकिन फिर भी कम निकले।</span>
+      </p>
+      <p class="shayari-attr">— मिर्ज़ा ग़ालिब (Mirza Ghalib)</p>
+    </div>
+  </div>
+
+  <!-- ============================
+       GIN
+       ============================ -->
+  <section class="section" data-cat="gin" aria-label="Gin">
+    <button class="section-header" aria-expanded="false" aria-controls="gin-body" onclick="toggleSection(this)">
+      <span class="section-emoji" aria-hidden="true">🌿</span>
+      <span class="section-name">Gin</span>
+      <span class="section-badge">3 items</span>
+      <span class="section-arrow" aria-hidden="true">▼</span>
+    </button>
+    <div class="section-body" id="gin-body" role="region" style="display:none">
+
+      <div class="item-card" data-name="bombay sapphire" data-sizes="large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/bombay-sapphire.jpg" alt="Bombay Sapphire bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#1a3a6b" stroke="#88aaff" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#88aaff" font-size="4" opacity="0.9">BOMB</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Bombay Sapphire</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹330</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹180</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="zoya gin" data-sizes="large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/zoya-gin.jpg" alt="Zoya Gin bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#2a4a1a" stroke="#80c060" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#80c060" font-size="5" opacity="0.9">ZYA</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Zoya</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹390</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹210</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="southbank gin" data-sizes="large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/southbank-gin.jpg" alt="Southbank Gin bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#3a2a0a" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">SBNK</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Southbank</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹250</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹130</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Shayari 3 — after GIN -->
+  <div class="shayari" aria-label="Shayari">
+    <div class="shayari-inner">
+      <span class="shayari-icon" aria-hidden="true">🍃</span>
+      <p class="shayari-text">
+        <span class="line">Gin said, "I'm just botanicals, darling."</span>
+        <span class="line">The morning after said, "Sure you are."</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================
+       VODKA
+       ============================ -->
+  <section class="section" data-cat="vodka" aria-label="Vodka">
+    <button class="section-header" aria-expanded="false" aria-controls="vodka-body" onclick="toggleSection(this)">
+      <span class="section-emoji" aria-hidden="true">🍸</span>
+      <span class="section-name">Vodka</span>
+      <span class="section-badge">7 items</span>
+      <span class="section-arrow" aria-hidden="true">▼</span>
+    </button>
+    <div class="section-body" id="vodka-body" role="region" style="display:none">
+
+      <div class="item-card" data-name="absolut vodka" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/absolut.jpg" alt="Absolut Vodka bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#d0d8e8" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#1a1a2a" font-size="4" opacity="0.9">ABS</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Absolut</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹1150</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹390</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹220</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="smirnoff vodka" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/smirnoff.jpg" alt="Smirnoff bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#e8e8f0" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#c00000" font-size="4" opacity="0.9">SMR</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Smirnoff</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹640</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹230</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹130</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="smirnoff flavours flavored" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/smirnoff-flavours.jpg" alt="Smirnoff Flavours bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#e85090" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#fff" font-size="4" opacity="0.9">SMR</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Smirnoff Flavours</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹660</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹250</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹140</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="grandmaster flavours vodka" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/grandmaster-flavours.jpg" alt="Grandmaster Flavours bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#501a60" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">GM</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Grandmaster Flavours</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹480</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹170</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹90</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="white mischief vodka" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/white-mischief.jpg" alt="White Mischief bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#e0e8f0" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#1a1a2a" font-size="4" opacity="0.9">WM</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">White Mischief</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹310</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹120</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹70</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="magic moment plain vodka" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/magic-moment-plain.jpg" alt="Magic Moment Plain bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#2a3a5a" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">MM</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Magic Moment Plain</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹340</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹130</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹80</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="magic moment ginger vodka" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/magic-moment-ginger.jpg" alt="Magic Moment Ginger bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#5a2a0a" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">MMG</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Magic Moment Ginger</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹450</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹160</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹90</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Shayari 4 — after VODKA -->
+  <div class="shayari" aria-label="Shayari">
+    <div class="shayari-inner">
+      <span class="shayari-icon" aria-hidden="true">🌊</span>
+      <p class="shayari-text">
+        <span class="line">Vodka ne kaha, "Main toh paani hoon yaar,"</span>
+        <span class="line">subah uthke samjhe — nahi tha woh paani.</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================
+       OTHER SPIRITS
+       ============================ -->
+  <section class="section" data-cat="other" aria-label="Other Spirits">
+    <button class="section-header" aria-expanded="false" aria-controls="other-body" onclick="toggleSection(this)">
+      <span class="section-emoji" aria-hidden="true">🔥</span>
+      <span class="section-name">Other Spirits</span>
+      <span class="section-badge">2 items</span>
+      <span class="section-arrow" aria-hidden="true">▼</span>
+    </button>
+    <div class="section-body" id="other-body" role="region" style="display:none">
+
+      <div class="item-card" data-name="tequila" data-sizes="small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/tequila.jpg" alt="Tequila bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#c8e010" stroke="#e8b84b" stroke-width="1.2" opacity="0.7"/><text x="20" y="38" text-anchor="middle" fill="#4a2e0a" font-size="4" opacity="0.9">TEQ</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Tequila</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹310</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="jagermeister jager" data-sizes="small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/jagermeister.jpg" alt="Jagermeister bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#0a1a0a" stroke="#d07820" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e87820" font-size="4" opacity="0.9">JGR</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Jagermeister</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹310</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Shayari 5 — before BEER -->
+  <div class="shayari" aria-label="Shayari">
+    <div class="shayari-inner">
+      <span class="shayari-icon" aria-hidden="true">🍺</span>
+      <p class="shayari-text">
+        <span class="line">Mat pooch mere jazbaat ka andaz-e-bayan kya hai,</span>
+        <span class="line">aag seene mein lagi aur lab pe sirf "Cheers!" hai.</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================
+       BEER
+       ============================ -->
+  <section class="section" data-cat="beer" aria-label="Beer">
+    <button class="section-header" aria-expanded="false" aria-controls="beer-body" onclick="toggleSection(this)">
+      <span class="section-emoji" aria-hidden="true">🍺</span>
+      <span class="section-name">Beer</span>
+      <span class="section-badge">7 items</span>
+      <span class="section-arrow" aria-hidden="true">▼</span>
+    </button>
+    <div class="section-body" id="beer-body" role="region" style="display:none">
+
+      <p class="sub-label">Mild</p>
+
+      <div class="item-card" data-name="kingfisher mild beer" data-sizes="large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/kingfisher-mild.jpg" alt="Kingfisher Mild bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#c00020" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">KF</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Kingfisher Mild</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">650ml</span><span class="chip-price">₹330</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">330ml</span><span class="chip-price">₹210</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="budweiser mild beer" data-sizes="large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/budweiser-mild.jpg" alt="Budweiser Mild bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#b01010" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#fff" font-size="4" opacity="0.9">BUD</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Budweiser Mild</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">650ml</span><span class="chip-price">₹400</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">330ml</span><span class="chip-price">₹280</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="carlsberg mild beer" data-sizes="large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/carlsberg-mild.jpg" alt="Carlsberg Mild bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#006020" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8e8e8" font-size="4" opacity="0.9">CRB</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Carlsberg Mild</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">650ml</span><span class="chip-price">₹360</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">330ml</span><span class="chip-price">₹240</span></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="sub-label">Strong</p>
+
+      <div class="item-card" data-name="carlsberg strong beer" data-sizes="large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/carlsberg-strong.jpg" alt="Carlsberg Strong bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#003a10" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8e8e8" font-size="4" opacity="0.9">CRB</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Carlsberg Strong</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">650ml</span><span class="chip-price">₹400</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">330ml</span><span class="chip-price">₹250</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="kingfisher strong beer" data-sizes="large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/kingfisher-strong.jpg" alt="Kingfisher Strong bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 70"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#7a0010" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">KF+</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Kingfisher Strong</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">650ml</span><span class="chip-price">₹310</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">330ml</span><span class="chip-price">₹200</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="tuborg strong beer" data-sizes="large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/tuborg-strong.jpg" alt="Tuborg Strong bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#004060" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8e8e8" font-size="4" opacity="0.9">TBG</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Tuborg Strong</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">650ml</span><span class="chip-price">₹320</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">330ml</span><span class="chip-price">₹210</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="budweiser strong beer" data-sizes="large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/budweiser-strong.jpg" alt="Budweiser Strong bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#800010" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#fff" font-size="4" opacity="0.9">BUD+</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Budweiser Strong</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">650ml</span><span class="chip-price">₹410</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">330ml</span><span class="chip-price">₹300</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Shayari 6 — mid-Beer -->
+  <div class="shayari" aria-label="Shayari">
+    <div class="shayari-inner">
+      <span class="shayari-icon" aria-hidden="true">🌙</span>
+      <p class="shayari-text">
+        <span class="line">पीने वाले को पीने का बहाना चाहिए,</span>
+        <span class="line">चाँद भी हो, महफ़िल भी हो — क्या ज़माना चाहिए।</span>
+      </p>
+      <p class="shayari-attr">— Inspired by Shakeel Badayuni</p>
+    </div>
+  </div>
+
+  <!-- ============================
+       SCOTCH / WHISKY
+       ============================ -->
+  <section class="section" data-cat="scotch" aria-label="Scotch and Whisky">
+    <button class="section-header" aria-expanded="false" aria-controls="scotch-body" onclick="toggleSection(this)">
+      <span class="section-emoji" aria-hidden="true">🥃</span>
+      <span class="section-name">Scotch / Whisky</span>
+      <span class="section-badge">14 items</span>
+      <span class="section-arrow" aria-hidden="true">▼</span>
+    </button>
+    <div class="section-body" id="scotch-body" role="region" style="display:none">
+
+      <div class="item-card" data-name="chivas regal scotch" data-sizes="large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/chivas-regal.jpg" alt="Chivas Regal bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#1a1a1a" stroke="#e8b84b" stroke-width="1.5"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">CHV</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Chivas Regal</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹540</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹290</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="johnnie walker black label jw" data-sizes="large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/jw-black-label.jpg" alt="JW Black Label bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#0a0a0a" stroke="#e8b84b" stroke-width="1.5"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">JWB</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">J.W. Black Label</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹540</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹290</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="red label johnnie walker whisky" data-sizes="large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/red-label.jpg" alt="Red Label bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#8a0010" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">RL</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Red Label</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹310</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹170</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="jim beam bourbon whisky" data-sizes="nip large">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/jim-beam.jpg" alt="Jim Beam bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#1a0a00" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">JB</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Jim Beam Bourbon</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹420</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹240</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="ballantine scotch whisky" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/ballantine.jpg" alt="Ballantine bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#2a2a2a" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">BAL</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Ballantine</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹1100</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹340</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹180</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="teachers origin scotch whisky" data-sizes="large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/teachers-origin.jpg" alt="Teachers Origin bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#3a1a00" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">TCH</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Teachers Origin</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹480</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹260</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="teachers 50 scotch whisky" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/teachers-50.jpg" alt="Teachers 50 bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#2a1000" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">T50</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Teachers 50</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹1350</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹460</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹250</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="teachers highland cream scotch" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/teachers-highland.jpg" alt="Teachers Highland bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#1a0800" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">THL</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Teachers Highland</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹1150</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹400</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹220</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="black white scotch whisky" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/black-and-white.jpg" alt="Black and White bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#1a1a1a" stroke="#f0f0f0" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#f0f0f0" font-size="4" opacity="0.9">B&amp;W</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Black &amp; White</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹1200</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹430</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹225</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="vat 69 scotch whisky" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/vat-69.jpg" alt="Vat 69 bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#2a2a0a" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">V69</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Vat 69</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹1000</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹350</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹190</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="black dog centenary scotch whisky" data-sizes="large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/black-dog-centenary.jpg" alt="Black Dog Centenary bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#0a0a0a" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">BD</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Black Dog Centenary</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹340</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹190</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="black dog gold scotch whisky" data-sizes="large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/black-dog-gold.jpg" alt="Black Dog Gold bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#1a0a00" stroke="#e8c030" stroke-width="1.5"/><text x="20" y="38" text-anchor="middle" fill="#e8c030" font-size="4" opacity="0.9">BDG</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Black Dog Gold</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹410</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹220</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="pipers scotch whisky" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/pipers.jpg" alt="Pipers bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#2a1a00" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">PIP</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Pipers</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹1100</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹380</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹210</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="100 pipers gold scotch whisky" data-sizes="large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/100-pipers-gold.jpg" alt="100 Pipers Gold bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#1a1000" stroke="#e8c030" stroke-width="1.5"/><text x="20" y="38" text-anchor="middle" fill="#e8c030" font-size="4" opacity="0.9">100P</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">100 Pipers Gold</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹490</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹270</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="jameson irish whisky whiskey" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/jameson.jpg" alt="Jameson Irish Whisky bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#1a3a0a" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">JMS</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Jameson Irish Whisky</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹1300</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹450</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹250</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Shayari 7 — after SCOTCH -->
+  <div class="shayari" aria-label="Shayari">
+    <div class="shayari-inner">
+      <span class="shayari-icon" aria-hidden="true">🥃</span>
+      <p class="shayari-text">
+        <span class="line">Raat bhar jaagna aur Scotch ka saath hona —</span>
+        <span class="line">yeh rishta purana hai, koi naya nahin.</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================
+       PREMIUM WHISKY
+       ============================ -->
+  <section class="section" data-cat="premium" aria-label="Premium Whisky">
+    <button class="section-header" aria-expanded="false" aria-controls="premium-body" onclick="toggleSection(this)">
+      <span class="section-emoji" aria-hidden="true">⭐</span>
+      <span class="section-name">Premium Whisky</span>
+      <span class="section-badge">7 items</span>
+      <span class="section-arrow" aria-hidden="true">▼</span>
+    </button>
+    <div class="section-body" id="premium-body" role="region" style="display:none">
+
+      <div class="item-card" data-name="blender's pride reserve premium whisky blenders" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/blenders-pride-reserve.jpg" alt="Blender's Pride Reserve bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#0a0a1a" stroke="#c0a030" stroke-width="1.5"/><text x="20" y="38" text-anchor="middle" fill="#c0a030" font-size="4" opacity="0.9">BPR</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Blender's Pride Reserve</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹680</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹240</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹130</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="antiquity blue premium whisky" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/antiquity-blue.jpg" alt="Antiquity Blue bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#0a0a3a" stroke="#6080c0" stroke-width="1.5"/><text x="20" y="38" text-anchor="middle" fill="#6080e0" font-size="4" opacity="0.9">ANT</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Antiquity Blue</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹690</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹240</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹130</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="oaksmith gold premium whisky" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/oaksmith-gold.jpg" alt="Oaksmith Gold bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#1a1000" stroke="#d0a030" stroke-width="1.5"/><text x="20" y="38" text-anchor="middle" fill="#d0a030" font-size="4" opacity="0.9">OKG</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Oaksmith Gold</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹640</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹230</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹140</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="american pride premium whisky" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/american-pride.jpg" alt="American Pride bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#1a0a20" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">AMP</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">American Pride</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹600</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹210</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹120</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="blender's pride premium whisky blenders" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/blenders-pride.jpg" alt="Blender's Pride bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#0a0a1a" stroke="#a09030" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#a09030" font-size="4" opacity="0.9">BP</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Blender's Pride</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹610</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹215</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹125</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="sterling reserve b10 premium whisky" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/sterling-reserve-b10.jpg" alt="Sterling Reserve B10 bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#101a10" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">SRB10</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Sterling Reserve B10</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹550</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹200</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹110</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="signature premium whisky" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/signature.jpg" alt="Signature bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#1a0a0a" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">SIG</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Signature</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹610</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹220</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹110</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Shayari 8 — after PREMIUM WHISKY -->
+  <div class="shayari" aria-label="Shayari">
+    <div class="shayari-inner">
+      <span class="shayari-icon" aria-hidden="true">🕯️</span>
+      <p class="shayari-text">
+        <span class="line">दिल ढूँढता है फिर वही फ़ुर्सत के रात दिन,</span>
+        <span class="line">बैठे रहें तसव्वुर-ए-जाने-मन किये।</span>
+      </p>
+      <p class="shayari-attr">— मिर्ज़ा ग़ालिब (Mirza Ghalib)</p>
+    </div>
+  </div>
+
+  <!-- ============================
+       TABLE / REGULAR WHISKY
+       ============================ -->
+  <section class="section" data-cat="table" aria-label="Table Regular Whisky">
+    <button class="section-header" aria-expanded="false" aria-controls="table-body" onclick="toggleSection(this)">
+      <span class="section-emoji" aria-hidden="true">🥛</span>
+      <span class="section-name">Table / Regular Whisky</span>
+      <span class="section-badge">9 items</span>
+      <span class="section-arrow" aria-hidden="true">▼</span>
+    </button>
+    <div class="section-body" id="table-body" role="region" style="display:none">
+
+      <div class="item-card" data-name="oaksmith silver whisky" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/oaksmith-silver.jpg" alt="Oaksmith Silver bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#2a2a2a" stroke="#c0c0c0" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#c0c0c0" font-size="4" opacity="0.9">OKS</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Oaksmith Silver</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹530</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹190</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹100</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="royal green whisky" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/royal-green.jpg" alt="Royal Green bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#0a2a0a" stroke="#30a030" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#40c040" font-size="4" opacity="0.9">RG</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Royal Green</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹350</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹140</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹80</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="royal stag barrel select whisky" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/royal-stag-barrel.jpg" alt="Royal Stag Barrel bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#3a1a00" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">RSB</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Royal Stag Barrel</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹480</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹170</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹95</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="royal stag whisky" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/royal-stag.jpg" alt="Royal Stag bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#2a1000" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">RS</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Royal Stag</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹380</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹140</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹80</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="royal challenge whisky rc" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/royal-challenge.jpg" alt="Royal Challenge bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#1a0a00" stroke="#c08820" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#c08820" font-size="4" opacity="0.9">RC</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Royal Challenge</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹425</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹150</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹85</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="sterling reserve b7 whisky" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/sterling-reserve-b7.jpg" alt="Sterling Reserve B7 bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#0a1a0a" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">SRB7</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Sterling Reserve B7</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹425</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹150</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹80</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="mcdowell's no.1 no1 whisky mcdowells" data-sizes="nip large small mini">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/mcdowells-no1.jpg" alt="McDowell's No.1 bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#1a0a00" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#e8b84b" font-size="4" opacity="0.9">MC1</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">McDowell's No.1</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹350</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹125</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹70</span></div>
+            <div class="price-chip" data-size-chip="mini"><span class="chip-size">Mini</span><span class="chip-price">₹190</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="o.c. blue oc whisky" data-sizes="nip large small mini">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/oc-blue.jpg" alt="O.C. Blue bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#0a1a3a" stroke="#4080e0" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#4080e0" font-size="4" opacity="0.9">OC</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">O.C. Blue</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹280</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹110</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹60</span></div>
+            <div class="price-chip" data-size-chip="mini"><span class="chip-size">Mini</span><span class="chip-price">₹200</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="imperial blue whisky ib" data-sizes="nip large small">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/imperial-blue.jpg" alt="Imperial Blue bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#0a0a2a" stroke="#4060c0" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#4060c0" font-size="4" opacity="0.9">IB</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Imperial Blue</p>
+          <div class="prices">
+            <div class="price-chip" data-size-chip="nip"><span class="chip-size">Nip</span><span class="chip-price">₹350</span></div>
+            <div class="price-chip" data-size-chip="large"><span class="chip-size">Large</span><span class="chip-price">₹125</span></div>
+            <div class="price-chip" data-size-chip="small"><span class="chip-size">Small</span><span class="chip-price">₹70</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Shayari 9 — after TABLE WHISKY -->
+  <div class="shayari" aria-label="Shayari">
+    <div class="shayari-inner">
+      <span class="shayari-icon" aria-hidden="true">💰</span>
+      <p class="shayari-text">
+        <span class="line">Sasta bhi wahi jo dil ko sukoon de,</span>
+        <span class="line">mehenga bhi wahi jo raat ko rangeen kar de.</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================
+       WINE
+       ============================ -->
+  <section class="section" data-cat="wine" aria-label="Wine">
+    <button class="section-header" aria-expanded="false" aria-controls="wine-body" onclick="toggleSection(this)">
+      <span class="section-emoji" aria-hidden="true">🍷</span>
+      <span class="section-name">Wine</span>
+      <span class="section-badge">2 items</span>
+      <span class="section-arrow" aria-hidden="true">▼</span>
+    </button>
+    <div class="section-body" id="wine-body" role="region" style="display:none">
+
+      <!-- Shayari 10 — before WINE items -->
+      <div class="shayari" style="padding:16px 24px 8px;" aria-label="Shayari">
+        <div class="shayari-inner" style="padding:8px;">
+          <p class="shayari-text" style="font-size:13px;">
+            <span class="line">Some drink to remember. Some drink to forget.</span>
+            <span class="line">Either way — you've made an excellent choice.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="wine-card" data-name="red wine" data-sizes="single">
+        <div class="bottle-thumb" style="flex-shrink:0;" aria-hidden="true">
+          <img src="images/red-wine.jpg" alt="Red Wine bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#4a0010" stroke="#c04040" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#c04040" font-size="4" opacity="0.9">RED</text></svg>
+        </div>
+        <div class="wine-card-text">
+          <p class="wine-title">Red Wine</p>
+          <p class="wine-note">Ask your waiter for today's available labels</p>
+        </div>
+        <div class="wine-price-label">Check<br>current price</div>
+      </div>
+
+      <div class="wine-card" data-name="white wine" data-sizes="single">
+        <div class="bottle-thumb" style="flex-shrink:0;" aria-hidden="true">
+          <img src="images/white-wine.jpg" alt="White Wine bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#d8c870" stroke="#c0b840" stroke-width="1.2" opacity="0.7"/><text x="20" y="38" text-anchor="middle" fill="#4a3800" font-size="4" opacity="0.9">WHT</text></svg>
+        </div>
+        <div class="wine-card-text">
+          <p class="wine-title">White Wine</p>
+          <p class="wine-note">As per stock — ask staff for today's selection</p>
+        </div>
+        <div class="wine-price-label">Check<br>current price</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================
+       COLD BEVERAGES
+       ============================ -->
+  <section class="section" data-cat="cold" aria-label="Cold Beverages">
+    <button class="section-header" aria-expanded="false" aria-controls="cold-body" onclick="toggleSection(this)">
+      <span class="section-emoji" aria-hidden="true">🥤</span>
+      <span class="section-name">Cold Beverages</span>
+      <span class="section-badge">6 items</span>
+      <span class="section-arrow" aria-hidden="true">▼</span>
+    </button>
+    <div class="section-body" id="cold-body" role="region" style="display:none">
+
+      <!-- Shayari 11 — before cold items -->
+      <div class="shayari" style="padding:16px 24px 8px;" aria-label="Shayari">
+        <div class="shayari-inner" style="padding:8px;">
+          <p class="shayari-text" style="font-size:13px;">
+            <span class="line">कबीरा सर मत घुमा, पानी भी पी ले —</span>
+            <span class="line">रात लम्बी है दोस्त, राज़ समझ ले।</span>
+          </p>
+          <p class="shayari-attr">— Inspired by Kabir</p>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="cold drink cold beverage soft drink" data-sizes="single">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/cold-drink.jpg" alt="Cold Drink" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="8" width="16" height="55" rx="8" fill="#c03a10" stroke="#e8b84b" stroke-width="1.2"/><text x="20" y="38" text-anchor="middle" fill="#fff" font-size="5" opacity="0.9">CAN</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Cold Drinks</p>
+          <div class="prices"><span class="price-single">₹40</span></div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="soda water" data-sizes="single">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/soda.jpg" alt="Soda bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#b0d0f0" stroke="#e8b84b" stroke-width="1.2" opacity="0.5"/><text x="20" y="38" text-anchor="middle" fill="#0a2a4a" font-size="4" opacity="0.9">SDA</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Soda</p>
+          <div class="prices"><span class="price-single">₹35</span></div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="mineral water" data-sizes="single">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/mineral-water.jpg" alt="Mineral Water bottle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="6" rx="2" fill="#a07820"/><path d="M10 14 Q10 10 20 10 Q30 10 30 14 L32 60 Q32 65 20 65 Q8 65 8 60 Z" fill="#d0e8ff" stroke="#e8b84b" stroke-width="1.2" opacity="0.6"/><text x="20" y="38" text-anchor="middle" fill="#0a1a4a" font-size="4" opacity="0.9">H2O</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Mineral Water</p>
+          <div class="prices"><span class="price-single">₹30</span></div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="fresh lime soda nimbu pani" data-sizes="single">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/fresh-lime-soda.jpg" alt="Fresh Lime Soda" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="8" width="16" height="55" rx="8" fill="#a0c020" stroke="#e8b84b" stroke-width="1.2" opacity="0.8"/><text x="20" y="38" text-anchor="middle" fill="#fff" font-size="5" opacity="0.9">🍋</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Fresh Lime Soda</p>
+          <div class="prices"><span class="price-single">₹80</span></div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="fresh lime water nimbu pani" data-sizes="single">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/fresh-lime-water.jpg" alt="Fresh Lime Water" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="8" width="16" height="55" rx="8" fill="#c8e030" stroke="#e8b84b" stroke-width="1.2" opacity="0.6"/><text x="20" y="38" text-anchor="middle" fill="#2a3a00" font-size="5" opacity="0.9">🍋</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Fresh Lime Water</p>
+          <div class="prices"><span class="price-single">₹70</span></div>
+        </div>
+      </div>
+
+      <div class="item-card" data-name="red bull energy drink" data-sizes="single">
+        <div class="bottle-thumb" aria-hidden="true">
+          <img src="images/red-bull.jpg" alt="Red Bull can" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg class="bottle-svg" style="display:none" viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="8" width="16" height="55" rx="8" fill="#c00000" stroke="#e8c030" stroke-width="1.5"/><text x="20" y="38" text-anchor="middle" fill="#e8c030" font-size="5" opacity="0.9">RB</text></svg>
+        </div>
+        <div class="item-info">
+          <p class="item-name">Red Bull</p>
+          <div class="prices"><span class="price-single">₹200</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-logo" aria-hidden="true">🌅</div>
+  <p class="footer-name">Hotel Sunrise N Resort</p>
+  <p class="footer-note">Drink responsibly · Prices inclusive of all taxes · Subject to availability</p>
+
+  <!-- Shayari 12 — footer -->
+  <div class="shayari" style="padding:20px 0 0;" aria-label="Farewell shayari">
+    <div class="shayari-inner">
+      <span class="shayari-icon" aria-hidden="true">✦</span>
+      <p class="shayari-text">
+        <span class="line">Aakhiri pegg ki tarah, yeh raat bhi khatam hogi —</span>
+        <span class="line">par yaadein hamesha rehti hain, waiter bhaiya ki tarah.</span>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<button id="totop" aria-label="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
+
+<!-- =============================================
+     JAVASCRIPT
+     ============================================= -->
+<script>
+(function(){
+  'use strict';
+
+  /* ---- Accordion ---- */
+  function toggleSection(btn){
+    const sec = btn.closest('.section');
+    const body = btn.nextElementSibling;
+    const isOpen = sec.classList.contains('open');
+    // close all
+    document.querySelectorAll('.section').forEach(s=>{
+      s.classList.remove('open');
+      const b = s.querySelector('.section-body');
+      if(b) b.style.display='none';
+      const hdr = s.querySelector('.section-header');
+      if(hdr) hdr.setAttribute('aria-expanded','false');
+    });
+    if(!isOpen){
+      sec.classList.add('open');
+      body.style.display='block';
+      btn.setAttribute('aria-expanded','true');
+    }
+  }
+  window.toggleSection = toggleSection;
+
+  // Open first section on load
+  const first = document.querySelector('.section');
+  if(first){
+    first.classList.add('open');
+    const b = first.querySelector('.section-body');
+    if(b) b.style.display='block';
+    const hdr = first.querySelector('.section-header');
+    if(hdr) hdr.setAttribute('aria-expanded','true');
+  }
+
+  /* ---- Search ---- */
+  const searchInput = document.getElementById('searchInput');
+  const clearBtn = document.getElementById('clearSearch');
+  const noResults = document.getElementById('noResults');
+  const allCards = document.querySelectorAll('.item-card, .wine-card');
+  const allSections = document.querySelectorAll('.section');
+  const allShayari = document.querySelectorAll('.shayari');
+
+  function highlight(text, query){
+    if(!query) return text;
+    const re = new RegExp('('+query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')', 'gi');
+    return text.replace(re,'<span class="hl">$1</span>');
+  }
+
+  function doSearch(){
+    const q = searchInput.value.trim().toLowerCase();
+    clearBtn.classList.toggle('visible', q.length > 0);
+
+    if(!q){
+      // Reset to normal view
+      allCards.forEach(c=>{
+        c.style.display='';
+        const nameEl = c.querySelector('.item-name');
+        if(nameEl) nameEl.innerHTML = nameEl.textContent;
+      });
+      allSections.forEach(s=>{
+        s.style.display='';
+        s.classList.remove('open');
+        const b = s.querySelector('.section-body');
+        if(b) b.style.display='none';
+        const hdr = s.querySelector('.section-header');
+        if(hdr) hdr.setAttribute('aria-expanded','false');
+      });
+      allShayari.forEach(s=>s.style.display='');
+      // Re-open first
+      const first = document.querySelector('.section:not([style*="display: none"])');
+      if(first){
+        first.classList.add('open');
+        const b = first.querySelector('.section-body');
+        if(b) b.style.display='block';
+        const hdr = first.querySelector('.section-header');
+        if(hdr) hdr.setAttribute('aria-expanded','true');
+      }
+      noResults.classList.remove('visible');
+      return;
+    }
+
+    // During search, hide shayari
+    allShayari.forEach(s=>s.style.display='none');
+
+    let anyVisible = false;
+    allSections.forEach(sec=>{
+      const cards = sec.querySelectorAll('.item-card, .wine-card');
+      let secVisible = false;
+      cards.forEach(card=>{
+        const name = (card.dataset.name||'').toLowerCase();
+        const nameEl = card.querySelector('.item-name');
+        if(name.includes(q) || (nameEl && nameEl.textContent.toLowerCase().includes(q))){
+          card.style.display='';
+          if(nameEl) nameEl.innerHTML = highlight(nameEl.textContent, searchInput.value.trim());
+          secVisible = true;
+          anyVisible = true;
+        } else {
+          card.style.display='none';
+        }
+      });
+      if(secVisible){
+        sec.style.display='';
+        sec.classList.add('open');
+        const b = sec.querySelector('.section-body');
+        if(b) b.style.display='block';
+        const hdr = sec.querySelector('.section-header');
+        if(hdr) hdr.setAttribute('aria-expanded','true');
+      } else {
+        sec.style.display='none';
+      }
+    });
+
+    noResults.classList.toggle('visible', !anyVisible);
+  }
+
+  searchInput.addEventListener('input', doSearch);
+  clearBtn.addEventListener('click', ()=>{ searchInput.value=''; doSearch(); searchInput.focus(); });
+
+  /* ---- Category filter pills ---- */
+  const pills = document.querySelectorAll('.filter-pill');
+  pills.forEach(pill=>{
+    pill.addEventListener('click', ()=>{
+      pills.forEach(p=>{ p.classList.remove('active'); p.setAttribute('aria-selected','false'); });
+      pill.classList.add('active');
+      pill.setAttribute('aria-selected','true');
+      const cat = pill.dataset.cat;
+      searchInput.value='';
+      doSearch();
+
+      allShayari.forEach(s=>s.style.display = (cat==='all'?'':'none'));
+
+      allSections.forEach(sec=>{
+        if(cat==='all'){
+          sec.style.display='';
+        } else if(sec.dataset.cat===cat){
+          sec.style.display='';
+          // open it
+          sec.classList.add('open');
+          const b = sec.querySelector('.section-body');
+          if(b) b.style.display='block';
+          const hdr = sec.querySelector('.section-header');
+          if(hdr) hdr.setAttribute('aria-expanded','true');
+          // scroll into view
+          setTimeout(()=>sec.scrollIntoView({behavior:'smooth',block:'start'}),100);
+        } else {
+          sec.style.display='none';
+        }
+      });
+
+      if(cat==='all'){
+        // re-apply default open logic
+        allSections.forEach(s=>{
+          s.classList.remove('open');
+          const b = s.querySelector('.section-body');
+          if(b) b.style.display='none';
+          const hdr = s.querySelector('.section-header');
+          if(hdr) hdr.setAttribute('aria-expanded','false');
+        });
+        const first = document.querySelector('.section');
+        if(first){
+          first.classList.add('open');
+          const b = first.querySelector('.section-body');
+          if(b) b.style.display='block';
+          const hdr = first.querySelector('.section-header');
+          if(hdr) hdr.setAttribute('aria-expanded','true');
+        }
+      }
+    });
+  });
+
+  /* ---- Size / price toggle ---- */
+  const sizeBtns = document.querySelectorAll('.size-btn');
+  const chipSizeMap = {
+    'all': null,
+    'large-nip': ['large','nip'],
+    'small-mini': ['small','mini']
+  };
+
+  sizeBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      sizeBtns.forEach(b=>{ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      const filter = btn.dataset.size;
+      const allowed = chipSizeMap[filter];
+      document.querySelectorAll('.price-chip').forEach(chip=>{
+        if(!allowed){
+          chip.classList.remove('hidden');
+        } else {
+          const cs = chip.dataset.sizeChip;
+          chip.classList.toggle('hidden', !allowed.includes(cs));
+        }
+      });
+    });
+  });
+
+  /* ---- Scroll-to-top ---- */
+  const toTopBtn = document.getElementById('totop');
+  window.addEventListener('scroll', ()=>{
+    toTopBtn.classList.toggle('visible', window.scrollY > 300);
+  }, {passive:true});
+
+})();
+</script>
+
+</body>
+</html>
